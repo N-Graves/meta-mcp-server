@@ -10,6 +10,35 @@ MIT licensed.
 npm install -g @nasdigitaluk/meta-mcp
 ```
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add meta-mcp -e META_PAGE_ACCESS_TOKEN=your-page-token -e META_PAGE_ID=your-page-id -- npx -y @nasdigitaluk/meta-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "meta-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/meta-mcp"],
+      "env": {
+        "META_PAGE_ACCESS_TOKEN": "your-page-token",
+        "META_PAGE_ID": "your-page-id"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `meta-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Configuration
 
 ```json
@@ -91,6 +120,26 @@ MCP_READ_ONLY=1       refuse anything that changes state
 MCP_NO_DESTRUCTIVE=1  allow posting, refuse the generic caller
 ```
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/meta-mcp-server.git
+cd meta-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -101,6 +150,10 @@ SMOKE_ENV='{"META_PAGE_ACCESS_TOKEN":"x"}' npm run smoke    # real MCP over stdi
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
