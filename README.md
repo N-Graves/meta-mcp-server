@@ -1,5 +1,7 @@
 # meta-mcp-server
 
+[![CI](https://github.com/N-Graves/meta-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/meta-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Meta Graph API** — Facebook Pages and linked Instagram Business accounts.
 
 MIT licensed.
